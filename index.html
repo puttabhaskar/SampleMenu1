@@ -10,10 +10,14 @@
     margin:0;
     padding:0;
     box-sizing:border-box;
-    font-family: 'Segoe UI', sans-serif;
+}
+
+html{
+    font-size:16px;
 }
 
 body{
+    font-family:'Segoe UI', sans-serif;
     color:white;
     scroll-behavior:smooth;
     overflow-x:hidden;
@@ -44,24 +48,29 @@ body{
 nav{
     position:fixed;
     width:100%;
-    padding:20px 8%;
+    padding:15px 5%;
     display:flex;
     justify-content:space-between;
     align-items:center;
-    background:rgba(0,0,0,0.6);
+    background:rgba(0,0,0,0.7);
     backdrop-filter:blur(6px);
     z-index:1000;
 }
 
 nav h2{
     color:#f5c400;
+    font-size:clamp(18px,2vw,24px);
+}
+
+nav .links{
+    display:flex;
+    gap:20px;
 }
 
 nav a{
     color:white;
     text-decoration:none;
-    margin-left:20px;
-    font-size:18px;
+    font-size:clamp(14px,1.2vw,18px);
     transition:0.3s;
 }
 
@@ -71,7 +80,7 @@ nav a:hover{
 
 /* ===== Hero Section ===== */
 .hero{
-    height:100vh;
+    min-height:100vh;
     display:flex;
     flex-direction:column;
     justify-content:center;
@@ -81,19 +90,20 @@ nav a:hover{
 }
 
 .hero h1{
-    font-size:60px;
+    font-size:clamp(32px,6vw,65px);
     color:#f5c400;
-    letter-spacing:3px;
+    letter-spacing:2px;
 }
 
 .hero p{
     margin:20px 0;
-    font-size:20px;
+    font-size:clamp(14px,2vw,20px);
     color:#ddd;
+    max-width:700px;
 }
 
 .btn{
-    padding:14px 30px;
+    padding:12px 30px;
     background:#f5c400;
     color:black;
     font-weight:bold;
@@ -101,6 +111,7 @@ nav a:hover{
     border-radius:30px;
     cursor:pointer;
     transition:0.3s;
+    font-size:clamp(14px,1.5vw,18px);
 }
 
 .btn:hover{
@@ -109,22 +120,22 @@ nav a:hover{
 
 /* ===== Sections ===== */
 section{
-    padding:100px 8%;
+    padding:120px 8%;
     min-height:100vh;
 }
 
 .section-title{
     text-align:center;
-    font-size:40px;
+    font-size:clamp(26px,4vw,42px);
     color:#f5c400;
     margin-bottom:50px;
 }
 
-/* ===== Menu Cards ===== */
+/* ===== Menu Container ===== */
 .menu-container{
     max-width:900px;
     margin:auto;
-    background:rgba(20,20,20,0.85);
+    background:rgba(20,20,20,0.9);
     padding:40px;
     border-radius:20px;
     backdrop-filter:blur(8px);
@@ -134,9 +145,10 @@ section{
 .menu-item{
     display:flex;
     justify-content:space-between;
+    align-items:center;
     padding:15px 0;
     border-bottom:1px dotted #666;
-    font-size:20px;
+    font-size:clamp(14px,1.5vw,20px);
 }
 
 .menu-item:last-child{
@@ -148,7 +160,7 @@ section{
     font-weight:bold;
 }
 
-/* ===== Scroll Reveal Animation ===== */
+/* ===== Scroll Reveal ===== */
 .reveal{
     opacity:0;
     transform:translateY(50px);
@@ -166,8 +178,59 @@ footer{
     padding:30px;
     background:rgba(0,0,0,0.8);
     color:#f5c400;
+    font-size:clamp(14px,1.2vw,16px);
 }
 
+/* ===== Tablet ===== */
+@media(max-width:1024px){
+    section{
+        padding:100px 6%;
+    }
+}
+
+/* ===== Mobile ===== */
+@media(max-width:768px){
+
+    nav{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    nav .links{
+        flex-direction:column;
+        align-items:center;
+        gap:8px;
+    }
+
+    section{
+        padding:100px 5%;
+    }
+
+    .menu-container{
+        padding:25px;
+    }
+
+    .menu-item{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:5px;
+    }
+
+    .price{
+        align-self:flex-end;
+    }
+
+    .btn{
+        width:80%;
+    }
+}
+
+/* ===== Small Mobile ===== */
+@media(max-width:400px){
+    .hero p{
+        font-size:13px;
+    }
+}
 </style>
 </head>
 
@@ -176,27 +239,23 @@ footer{
 <div class="bg"></div>
 <div class="overlay"></div>
 
-<!-- ===== Navbar ===== -->
 <nav>
     <h2>Royal Spice</h2>
-    <div>
+    <div class="links">
         <a href="#">Home</a>
         <a href="#veg">Vegetarian</a>
         <a href="#nonveg">Non-Vegetarian</a>
     </div>
 </nav>
 
-<!-- ===== Hero ===== -->
 <div class="hero">
     <h1>Welcome to Royal Spice</h1>
     <p>Authentic Flavours • Fresh Ingredients • Premium Experience</p>
     <button class="btn" onclick="scrollToMenu()">Explore Menu</button>
 </div>
 
-<!-- ===== Vegetarian Section ===== -->
 <section id="veg">
     <h2 class="section-title reveal">🥦 Vegetarian Menu</h2>
-
     <div class="menu-container reveal">
         <div class="menu-item"><span>Jeera Aloo</span><span class="price">150/-</span></div>
         <div class="menu-item"><span>Aloo Peas Curry</span><span class="price">100/-</span></div>
@@ -207,10 +266,8 @@ footer{
     </div>
 </section>
 
-<!-- ===== Non-Vegetarian Section ===== -->
 <section id="nonveg">
     <h2 class="section-title reveal">🍗 Non-Vegetarian Menu</h2>
-
     <div class="menu-container reveal">
         <div class="menu-item"><span>Butter Chicken</span><span class="price">180/-</span></div>
         <div class="menu-item"><span>Hyderabadi Biryani</span><span class="price">220/-</span></div>
@@ -229,7 +286,6 @@ function scrollToMenu(){
     document.getElementById("veg").scrollIntoView({behavior:"smooth"});
 }
 
-/* === UPDATED REVEAL FUNCTION (Open + Close on Scroll) === */
 function reveal(){
     const reveals = document.querySelectorAll(".reveal");
 
