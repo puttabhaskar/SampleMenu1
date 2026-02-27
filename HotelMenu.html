@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Spice Restaurant</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    color:white;
+    scroll-behavior:smooth;
+    overflow-x:hidden;
+}
+
+/* ===== Animated Background ===== */
+.bg{
+    position:fixed;
+    inset:0;
+    background:url("https://images.unsplash.com/photo-1504674900247-0877df9cc836") center/cover no-repeat;
+    animation:zoom 30s ease-in-out infinite alternate;
+    z-index:-2;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    z-index:-1;
+}
+
+@keyframes zoom{
+    from{transform:scale(1);}
+    to{transform:scale(1.1);}
+}
+
+/* ===== Navbar ===== */
+nav{
+    position:fixed;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(6px);
+    z-index:1000;
+}
+
+nav h2{
+    color:#f5c400;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#f5c400;
+}
+
+/* ===== Hero Section ===== */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 20px;
+}
+
+.hero h1{
+    font-size:60px;
+    color:#f5c400;
+    letter-spacing:3px;
+}
+
+.hero p{
+    margin:20px 0;
+    font-size:20px;
+    color:#ddd;
+}
+
+.btn{
+    padding:14px 30px;
+    background:#f5c400;
+    color:black;
+    font-weight:bold;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* ===== Sections ===== */
+section{
+    padding:100px 8%;
+    min-height:100vh;
+}
+
+.section-title{
+    text-align:center;
+    font-size:40px;
+    color:#f5c400;
+    margin-bottom:50px;
+}
+
+/* ===== Menu Cards ===== */
+.menu-container{
+    max-width:900px;
+    margin:auto;
+    background:rgba(20,20,20,0.85);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter:blur(8px);
+    box-shadow:0 25px 60px rgba(0,0,0,0.6);
+}
+
+.menu-item{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px dotted #666;
+    font-size:20px;
+}
+
+.menu-item:last-child{
+    border-bottom:none;
+}
+
+.price{
+    color:#f5c400;
+    font-weight:bold;
+}
+
+/* ===== Scroll Reveal Animation ===== */
+.reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:0.8s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ===== Footer ===== */
+footer{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,0.8);
+    color:#f5c400;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<!-- ===== Navbar ===== -->
+<nav>
+    <h2>Royal Spice</h2>
+    <div>
+        <a href="#">Home</a>
+        <a href="#veg">Vegetarian</a>
+        <a href="#nonveg">Non-Vegetarian</a>
+    </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<div class="hero">
+    <h1>Welcome to Royal Spice</h1>
+    <p>Authentic Flavours • Fresh Ingredients • Premium Experience</p>
+    <button class="btn" onclick="scrollToMenu()">Explore Menu</button>
+</div>
+
+<!-- ===== Vegetarian Section ===== -->
+<section id="veg">
+    <h2 class="section-title reveal">🥦 Vegetarian Menu</h2>
+
+    <div class="menu-container reveal">
+        <div class="menu-item"><span>Jeera Aloo</span><span class="price">150/-</span></div>
+        <div class="menu-item"><span>Aloo Peas Curry</span><span class="price">100/-</span></div>
+        <div class="menu-item"><span>Dum Aloo</span><span class="price">200/-</span></div>
+        <div class="menu-item"><span>Aloo Nuggets (Soya)</span><span class="price">160/-</span></div>
+        <div class="menu-item"><span>Veg Biryani</span><span class="price">220/-</span></div>
+        <div class="menu-item"><span>Paneer Biryani</span><span class="price">190/-</span></div>
+    </div>
+</section>
+
+<!-- ===== Non-Vegetarian Section ===== -->
+<section id="nonveg">
+    <h2 class="section-title reveal">🍗 Non-Vegetarian Menu</h2>
+
+    <div class="menu-container reveal">
+        <div class="menu-item"><span>Butter Chicken</span><span class="price">180/-</span></div>
+        <div class="menu-item"><span>Hyderabadi Biryani</span><span class="price">220/-</span></div>
+        <div class="menu-item"><span>Rogan Josh</span><span class="price">150/-</span></div>
+        <div class="menu-item"><span>Tandoori Chicken</span><span class="price">200/-</span></div>
+        <div class="menu-item"><span>Chicken Chettinad</span><span class="price">170/-</span></div>
+    </div>
+</section>
+
+<footer>
+    © 2025 Royal Spice Restaurant | All Rights Reserved
+</footer>
+
+<script>
+function scrollToMenu(){
+    document.getElementById("veg").scrollIntoView({behavior:"smooth"});
+}
+
+/* === UPDATED REVEAL FUNCTION (Open + Close on Scroll) === */
+function reveal(){
+    const reveals = document.querySelectorAll(".reveal");
+
+    reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        const elementBottom = el.getBoundingClientRect().bottom;
+
+        if (elementTop < windowHeight - 100 && elementBottom > 100) {
+            el.classList.add("active");
+        } else {
+            el.classList.remove("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", reveal);
+reveal();
+</script>
+
+</body>
+</html>
